@@ -1,0 +1,33 @@
+class Solution {
+public:
+    int numRescueBoats(vector<int>& people, int limit) {
+        sort(people.begin(),people.end()) ;
+
+        int n = people.size() ;
+
+        int left = 0;
+        int right = n-1 ;
+        int count = 0;
+
+        while(left <= right)
+        {
+            if(left == right)
+            {
+                count++;
+                return count ;
+            }
+            if(people[left]+people[right] > limit)
+            {
+                count++;
+                right-- ;
+            }
+            else{
+                right--;
+                left++ ;
+                count++ ;
+            }
+        }
+
+        return count ;
+    }
+};
